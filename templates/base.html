@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>История поля</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <img src="/static/bg.jpg" id="fon-video" alt="фон">
+    <img src="/static/monster.png" class="monster" alt="монстрик">
+
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">fxtun</div>
+            <nav class="menu">
+                <a href="/" class="active">Главная</a>
+                <a href="#">Лента</a>
+                <a href="#">Сообщества</a>
+                <a href="#">Друзья</a>
+                <a href="#">Сообщения</a>
+            </nav>
+        </div>
+        
+        <div class="header-right">
+            {% if session.get('role') == 'admin' or session.get('role') == 'owner' %}
+                <a href="/reg" class="nav-btn">Регистрация</a>
+            {% endif %}
+
+            {% if session.get('user') %}
+                <a href="/users" class="nav-btn">Пользователи</a>
+                <a href="/exit" class="nav-btn exit-btn">Выйти</a>
+            {% else %}
+                <a href="/aut" class="nav-btn">Войти</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <main class="baza">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

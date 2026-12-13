@@ -1,0 +1,281 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    color: white;
+    background-color: #0d0d1a;
+    overflow-x: hidden;
+}
+
+#fon-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: -1;
+}
+
+.monster {
+    position: fixed;
+    right: 26%;     
+    bottom: 40%;   
+    width: 350px;  
+    z-index: 5;     
+    pointer-events: none; 
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: rgba(10, 10, 26, 0.3);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    position: relative;
+    z-index: 10;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #a872ff;
+}
+
+.menu {
+    display: flex;
+    gap: 25px;
+}
+
+.menu a {
+    color: #a0a0b0;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s;
+    position: relative;
+    padding-bottom: 5px;
+}
+
+.menu a:hover, .menu a.active {
+    color: white;
+}
+
+/* Подсветка снизу для меню (как в ориге) */
+.menu a.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, #a872ff, #5c9dff);
+    border-radius: 2px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Общий стиль для кнопок в шапке */
+.nav-btn {
+    color: white;
+    text-decoration: none;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-weight: 500;
+    font-size: 14px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Подсветка снизу для кнопок шапки */
+.nav-btn::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, #a872ff, #5c9dff);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+.nav-btn:hover::after {
+    transform: scaleX(1);
+}
+
+.nav-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.exit-btn {
+    background: rgba(255, 77, 77, 0.2);
+    border-color: rgba(255, 77, 77, 0.4);
+}
+
+.exit-btn:hover {
+    background: rgba(255, 77, 77, 0.4);
+}
+
+.exit-btn::after {
+    background: #ff4d4d;
+}
+
+.baza {
+    display: flex;
+    align-items: center;
+    padding-left: 8%;
+    min-height: calc(100vh - 80px);
+    position: relative;
+    z-index: 5;
+    margin-top: -50px;
+}
+
+.login-box {
+    background: rgba(20, 20, 40, 0.7);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(168, 114, 255, 0.3);
+    width: 320px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    margin: 0 auto;
+}
+
+.login-box h2 {
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-size: 24px;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form input {
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(0, 0, 0, 0.4);
+    color: white;
+    outline: none;
+    font-size: 16px;
+}
+
+.form input:focus {
+    border-color: #a872ff;
+}
+
+.form button {
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(168, 114, 255, 0.3);
+    background: rgba(168, 114, 255, 0.1);
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.form button:hover {
+    background: linear-gradient(90deg, #a872ff, #5c9dff);
+    border-color: transparent;
+    box-shadow: 0 0 15px rgba(168, 114, 255, 0.5);
+}
+
+.error {
+    color: #ff4d4d;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.hero-section {
+    max-width: 600px;
+}
+
+.hero-text h1 {
+    font-size: 52px;
+    font-weight: 800;
+    margin: 0 0 20px 0;
+    line-height: 1.1;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, #a872ff, #5c9dff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-text p {
+    font-size: 16px;
+    color: #a0a0b0;
+    line-height: 1.5;
+    margin-bottom: 35px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+/* Красивый градиент для главной кнопки */
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 32px;
+    border-radius: 30px;
+    font-weight: 600;
+    text-decoration: none;
+    color: white;
+    background: linear-gradient(135deg, #a872ff, #5c9dff, #a872ff);
+    background-size: 200% 200%;
+    border: none;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 15px rgba(168, 114, 255, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(168, 114, 255, 0.6);
+    background-position: right center;
+}
+
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 32px;
+    border-radius: 30px;
+    font-weight: 600;
+    text-decoration: none;
+    color: white;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
