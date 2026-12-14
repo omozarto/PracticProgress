@@ -1,13 +1,75 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="hero-section">
+<div class="hero-wrapper">
     <div class="hero-text">
-        <h1>Твое пространство<br>для <span class="gradient-text">общения</span></h1>
-        <p>Делись мыслями, находи друзей,<br>будь частью чего-то большего.</p>
+        <p class="subtitle">РАСТИМ БУДУЩЕЕ ВМЕСТЕ</p>
+        <h1>ПРОГРЕСС<br><span class="green-text">АГРО</span></h1>
+        <p class="description">Надёжный партнёр в сфере<br>сельского хозяйства</p>
+        
         <div class="hero-buttons">
-            <a href="/aut" class="btn-primary">Присоединиться →</a>
-            <a href="#" class="btn-secondary">Узнать больше ⌄</a>
+            <a href="#" class="btn-outline">Узнать больше →</a>
+        </div>
+    </div>
+
+    <div class="login-card">
+        <div class="icon-user">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#84cc16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        </div>
+        <h3>Личный кабинет<br>сотрудника</h3>
+        <p>Вход в систему<br>для сотрудников компании</p>
+        <a href="/aut" class="btn-green">Войти <span>→</span></a>
+    </div>
+</div>
+
+<div class="bottom-stats">
+    <div class="stat-item">
+        <svg class="stat-icon-svg" viewBox="0 0 24 24" fill="none" stroke="#84cc16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+        </svg>
+        <div class="stat-text">
+            <span class="stat-num">15+</span>
+            <span class="stat-desc">лет на рынке</span>
+        </div>
+    </div>
+    <div class="stat-item">
+        <svg class="stat-icon-svg" viewBox="0 0 24 24" fill="none" stroke="#84cc16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 17h4V5H2v12h3"></path>
+            <path d="M20 17h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5"></path>
+            <path d="M14 17h1"></path>
+            <circle cx="7.5" cy="17.5" r="2.5"></circle>
+            <circle cx="17.5" cy="17.5" r="2.5"></circle>
+        </svg>
+        <div class="stat-text">
+            <span class="stat-num">1000+</span>
+            <span class="stat-desc">единиц техники</span>
+        </div>
+    </div>
+    <div class="stat-item">
+        <svg class="stat-icon-svg" viewBox="0 0 24 24" fill="none" stroke="#84cc16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 20h18"></path>
+            <path d="M12 20V10"></path>
+            <path d="M18 20V4"></path>
+            <path d="M6 20v-4"></path>
+        </svg>
+        <div class="stat-text">
+            <span class="stat-num">500 000+ га</span>
+            <span class="stat-desc">обрабатываемых полей</span>
+        </div>
+    </div>
+    <div class="stat-item">
+        <svg class="stat-icon-svg" viewBox="0 0 24 24" fill="none" stroke="#84cc16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+            <path d="M4 22h16"></path>
+            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+        </svg>
+        <div class="stat-text">
+            <span class="stat-num">№1</span>
+            <span class="stat-desc">в агротехнологиях</span>
         </div>
     </div>
 </div>
