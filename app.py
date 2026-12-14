@@ -7,7 +7,7 @@ app.secret_key = config.SECRET_KEY
 
 @app.route("/")
 def glav():
-    return render_template("main.html")
+    return render_template("main.html", active_page='home')
 
 @app.route("/aut", methods=["GET", "POST"])
 def aut():
@@ -15,13 +15,11 @@ def aut():
         login = request.form.get("login")
         password = request.form.get("password")
         
-        # Проверка Админа из config.py
         if login == config.ADMIN_LOGIN and password == config.ADMIN_PASSWORD:
             session["user"] = login
             session["role"] = "admin"
             return redirect("/")
             
-        # Проверка Владельца или Пользователя из SQLite
         role = db_users.check_user(login, password)
         if role:
             session["user"] = login

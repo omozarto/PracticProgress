@@ -2,22 +2,26 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>История поля</title>
+    <title>Прогресс Агро</title>
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
     <img src="/static/bg.jpg" id="fon-video" alt="фон">
-    <img src="/static/monster.png" class="monster" alt="монстрик">
-
+    
     <header class="header">
         <div class="header-left">
-            <div class="logo">fxtun</div>
+            <a href="/" class="logo-link">
+                <img src="/static/logo.png" class="logo-img" alt="Логотип">
+                <div class="logo-text">ПРОГРЕСС <span>АГРО</span></div>
+            </a>
             <nav class="menu">
-                <a href="/" class="active">Главная</a>
-                <a href="#">Лента</a>
-                <a href="#">Сообщества</a>
-                <a href="#">Друзья</a>
-                <a href="#">Сообщения</a>
+                <a href="/" class="{% if active_page == 'home' %}active{% endif %}">Главная</a>
+                <a href="#" class="{% if active_page == 'about' %}active{% endif %}">О компании</a>
+                <a href="#" class="{% if active_page == 'directions' %}active{% endif %}">Направления</a>
+                <a href="#" class="{% if active_page == 'tech' %}active{% endif %}">Техника</a>
+                <a href="#" class="{% if active_page == 'achieve' %}active{% endif %}">Достижения</a>
+                <a href="#" class="{% if active_page == 'news' %}active{% endif %}">Новости</a>
+                <a href="#" class="{% if active_page == 'contacts' %}active{% endif %}">Контакты</a>
             </nav>
         </div>
         
@@ -30,7 +34,7 @@
                 <a href="/users" class="nav-btn">Пользователи</a>
                 <a href="/exit" class="nav-btn exit-btn">Выйти</a>
             {% else %}
-                <a href="/aut" class="nav-btn">Войти</a>
+                <a href="/aut" class="nav-btn">Личный кабинет</a>
             {% endif %}
         </div>
     </header>
@@ -39,7 +43,5 @@
         {% block content %}
         {% endblock %}
     </main>
-
-    <script src="/static/script.js"></script>
 </body>
 </html>

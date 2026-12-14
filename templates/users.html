@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="table-wrapper">
+    <div class="table-container">
+        <h2>Список пользователей</h2>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Логин</th>
+                    <th>Роль</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ user[0] }}</td>
+                    <td>
+                        {% if user[1] == 'admin' %}
+                            <span class="role-admin">Администратор</span>
+                        {% elif user[1] == 'owner' %}
+                            <span class="role-owner">Владелец</span>
+                        {% else %}
+                            <span class="role-user">Пользователь</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
