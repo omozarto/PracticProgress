@@ -16,11 +16,11 @@
             </a>
             <nav class="menu">
                 <a href="/" class="{% if active_page == 'home' %}active{% endif %}">Главная</a>
+                <a href="/products" class="{% if active_page == 'products' %}active{% endif %}">Товары</a>
+                <a href="/carts" class="{% if active_page == 'carts' %}active{% endif %}">Корзины</a>
+                <a href="/posts" class="{% if active_page == 'posts' %}active{% endif %}">Посты</a>
+                <a href="/users" class="{% if active_page == 'users' %}active{% endif %}">Пользователи</a>
                 <a href="#" class="{% if active_page == 'about' %}active{% endif %}">О компании</a>
-                <a href="#" class="{% if active_page == 'directions' %}active{% endif %}">Направления</a>
-                <a href="#" class="{% if active_page == 'tech' %}active{% endif %}">Техника</a>
-                <a href="#" class="{% if active_page == 'achieve' %}active{% endif %}">Достижения</a>
-                <a href="#" class="{% if active_page == 'news' %}active{% endif %}">Новости</a>
                 <a href="#" class="{% if active_page == 'contacts' %}active{% endif %}">Контакты</a>
             </nav>
         </div>
@@ -31,7 +31,6 @@
             {% endif %}
 
             {% if session.get('user') %}
-                <a href="/users" class="nav-btn">Пользователи</a>
                 <a href="/exit" class="nav-btn exit-btn">Выйти</a>
             {% else %}
                 <a href="/aut" class="nav-btn">Личный кабинет</a>

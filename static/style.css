@@ -483,3 +483,64 @@ body {
 .role-admin { color: #ff4d4d; font-weight: 700; }
 .role-owner { color: #84cc16; font-weight: 700; }
 .role-user { color: #5c9dff; font-weight: 700; }
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.sort-links {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    font-size: 14px;
+    color: #a0a0b0;
+}
+
+.sort-links a {
+    color: #e0e0e0;
+    text-decoration: none;
+    padding: 4px 10px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.sort-links a:hover {
+    color: #84cc16;
+}
+
+.sort-links a.sort-active {
+    background: rgba(132, 204, 22, 0.2);
+    color: #84cc16;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 25px;
+    font-size: 14px;
+}
+
+.pagination a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 18px;
+    border-radius: 20px;
+    border: 1px solid rgba(132, 204, 22, 0.4);
+    transition: 0.3s;
+}
+
+.pagination a:hover {
+    background: rgba(132, 204, 22, 0.2);
+    color: #84cc16;
+}
+
+.pagination span {
+    color: #a0a0b0;
+}

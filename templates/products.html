@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="table-wrapper">
+    <div class="table-container">
+        <h2>Каталог товаров</h2>
+
+        <div class="toolbar">
+            <div class="sort-links">
+                <span>Сортировка:</span>
+                <a href="/products?sort=id" class="{% if sort == 'id' %}sort-active{% endif %}">по ID</a>
+                <a href="/products?sort=price" class="{% if sort == 'price' %}sort-active{% endif %}">по цене</a>
+                <a href="/products?sort=rating" class="{% if sort == 'rating' %}sort-active{% endif %}">по рейтингу</a>
+            </div>
+            <a href="/export/products" class="btn-green" style="padding: 8px 20px; font-size: 13px; width: auto;">Скачать CSV</a>
+        </div>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Название</th>
+                    <th>Категория</th>
+                    <th>Цена</th>
+                    <th>Рейтинг</th>
+                    <th>Остаток</th>
+                    <th>Бренд</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in products %}
+                <tr>
+                    <td>{{ p[0] }}</td>
+                    <td>{{ p[1] }}</td>
+                    <td>{{ p[2] }}</td>
+                    <td>{{ p[3] }}</td>
+                    <td>{{ p[4] }}</td>
+                    <td>{{ p[5] }}</td>
+                    <td>{{ p[6] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="pagination">
+            {% if page > 1 %}
+                <a href="/products?page={{ page - 1 }}&sort={{ sort }}">← Назад</a>
+            {% endif %}
+            <span>Страница {{ page }} из {{ pages }}</span>
+            {% if page < pages %}
+                <a href="/products?page={{ page + 1 }}&sort={{ sort }}">Вперед →</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
