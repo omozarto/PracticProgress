@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="table-wrapper">
+    <div class="product-card-box">
+        <h2>{{ product['title'] }}</h2>
+
+        <div class="product-meta">
+            <p><strong>ID:</strong> {{ product['id'] }}</p>
+            <p><strong>Категория:</strong> {{ product['category'] }}</p>
+            <p><strong>Цена:</strong> {{ product['price'] }}</p>
+            <p><strong>Рейтинг:</strong> {{ product['rating'] }}</p>
+            <p><strong>Остаток:</strong> {{ product['stock'] }}</p>
+            <p><strong>Бренд:</strong> {{ product['brand'] }}</p>
+        </div>
+
+        {% if product['description'] %}
+        <p style="color: #e0e0e0; line-height: 1.6;">{{ product['description'] }}</p>
+        {% endif %}
+
+        {% if tags %}
+        <div class="product-tags">
+            {% for t in tags %}
+                <span>{{ t }}</span>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <a href="/products" class="back-link">← Назад к каталогу</a>
+    </div>
+</div>
+{% endblock %}

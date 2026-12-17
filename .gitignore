@@ -3,3 +3,7 @@ __pycache__/
 *.db
 *.pyc
 .env
+server2.key
+*.key
+*.pem
+.vscode/

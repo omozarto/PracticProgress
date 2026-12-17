@@ -436,7 +436,7 @@ body {
     border-radius: 20px;
     border: 1px solid rgba(132, 204, 22, 0.3);
     width: 100%;
-    max-width: 800px;
+    max-width: 900px;
     box-shadow: 0 0 30px rgba(132, 204, 22, 0.1);
 }
 
@@ -543,4 +543,181 @@ body {
 
 .pagination span {
     color: #a0a0b0;
+}
+
+/* ===== ФИЛЬТРЫ И ВЫБОР СТОЛБЦОВ ===== */
+
+.filters-form {
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(132, 204, 22, 0.2);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 22px;
+}
+
+.filters-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.filters-row:last-child {
+    margin-bottom: 0;
+}
+
+.filters-row label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #e0e0e0;
+}
+
+.filters-row select,
+.filters-row input[type="number"] {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    outline: none;
+    font-family: 'Roboto Condensed', sans-serif;
+    font-size: 14px;
+}
+
+.filters-row select:focus,
+.filters-row input[type="number"]:focus {
+    border-color: #84cc16;
+    box-shadow: 0 0 10px rgba(132, 204, 22, 0.3);
+}
+
+.columns-row {
+    gap: 12px;
+    font-size: 14px;
+    color: #a0a0b0;
+}
+
+.columns-row input[type="checkbox"] {
+    accent-color: #84cc16;
+    width: 16px;
+    height: 16px;
+}
+
+.actions-row {
+    gap: 12px;
+}
+
+.product-link {
+    color: #e0e0e0;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.product-link:hover {
+    color: #84cc16;
+    text-decoration: underline;
+}
+
+/* ===== КАРТОЧКА ТОВАРА ===== */
+
+.product-card-box {
+    background: rgba(15, 25, 15, 0.7);
+    backdrop-filter: blur(20px);
+    padding: 35px 40px;
+    border-radius: 20px;
+    border: 1px solid rgba(132, 204, 22, 0.3);
+    width: 100%;
+    max-width: 800px;
+    box-shadow: 0 0 30px rgba(132, 204, 22, 0.1);
+}
+
+.product-card-box h2 {
+    margin-top: 0;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 24px;
+    letter-spacing: 1px;
+}
+
+.product-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px 30px;
+    margin: 20px 0;
+}
+
+.product-meta p {
+    margin: 0;
+    color: #e0e0e0;
+    font-size: 16px;
+}
+
+.product-meta strong {
+    color: #84cc16;
+}
+
+.product-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.product-tags span {
+    background: rgba(132, 204, 22, 0.15);
+    border: 1px solid rgba(132, 204, 22, 0.4);
+    color: #a3e635;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: #84cc16;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* ===== СРАВНЕНИЕ API vs БД ===== */
+
+.compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+@media (max-width: 900px) {
+    .compare-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.compare-col h3 {
+    color: #84cc16;
+    font-size: 18px;
+    margin-bottom: 12px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.compare-item {
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #e0e0e0;
+}
+
+.compare-item strong {
+    color: white;
 }

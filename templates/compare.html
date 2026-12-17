@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="table-wrapper">
+    <div class="table-container">
+        <h2>Сравнение данных: API vs БД</h2>
+
+        <div class="compare-grid">
+            <div class="compare-col">
+                <h3>Данные из API (DummyJSON)</h3>
+                {% if api_products %}
+                    {% for p in api_products %}
+                    <div class="compare-item">
+                        <strong>{{ p.title }}</strong><br>
+                        ID: {{ p.id }} | Цена: {{ p.price }} | Рейтинг: {{ p.rating }}
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p style="color: #ff4d4d;">Не удалось получить данные из API.</p>
+                {% endif %}
+            </div>
+
+            <div class="compare-col">
+                <h3>Данные из БД (SQLite)</h3>
+                {% for p in db_products %}
+                <div class="compare-item">
+                    <strong>{{ p['title'] }}</strong><br>
+                    ID: {{ p['id'] }} | Цена: {{ p['price'] }} | Рейтинг: {{ p['rating'] }}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
