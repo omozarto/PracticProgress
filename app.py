@@ -1,19 +1,25 @@
-import config
-import db_users
+import os
 import sqlite3
 import requests
 from flask import Flask, request, session, redirect, render_template, Response
+from werkzeug.middleware.proxy_fix import ProxyFix
+
+import config
+import db_users
 
 app = Flask(__name__)
 app.secret_key = config.SECRET_KEY
 
-# ===== ВСПОМОГАТЕЛЬНЫЕ =====
+# Учитываем префикс /service от NGINX
+app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1, x_prefix=1)
+
+PREFIX = "/service"
+
 def db_conn():
     conn = sqlite3.connect("dummyjson.db")
     conn.row_factory = sqlite3.Row
     return conn
 
-# ===== ГЛАВНАЯ =====
 @app.route("/")
 def glav():
     return render_template("main.html", active_page='home')
@@ -22,24 +28,23 @@ def glav():
 def about():
     return render_template("about.html", active_page='about')
 
-# ===== АВТОРИЗАЦИЯ =====
 @app.route("/aut", methods=["GET", "POST"])
 def aut():
     if request.method == "POST":
         login = request.form.get("login")
         password = request.form.get("password")
-        
+
         if login == config.ADMIN_LOGIN and password == config.ADMIN_PASSWORD:
             session["user"] = login
             session["role"] = "admin"
-            return redirect("/")
-            
+            return redirect(f"{PREFIX}/")
+
         role = db_users.check_user(login, password)
         if role:
             session["user"] = login
             session["role"] = role
-            return redirect("/")
-            
+            return redirect(f"{PREFIX}/")
+
         return render_template("login.html", error="Неверный логин или пароль")
 
     return render_template("login.html")
@@ -47,12 +52,12 @@ def aut():
 @app.route("/reg", methods=["GET", "POST"])
 def reg():
     if session.get("role") not in ["admin", "owner"]:
-        return "У вас нет прав. <a href='/'>На главную</a>"
+        return f"У вас нет прав. <a href='{PREFIX}/'>На главную</a>"
 
     if request.method == "POST":
         new_login = request.form.get("new_login")
         new_password = request.form.get("new_password")
-        
+
         if new_login == config.ADMIN_LOGIN:
             return render_template("register.html", error="Этот логин зарезервирован")
 
@@ -63,19 +68,17 @@ def reg():
 
     return render_template("register.html")
 
-# ===== ПОЛЬЗОВАТЕЛИ =====
 @app.route("/users")
 def users_list():
     if not session.get("user"):
-        return redirect("/aut")
+        return redirect(f"{PREFIX}/aut")
     all_users = db_users.get_all_users()
     return render_template("users.html", users=all_users, active_page='users')
 
-# ===== ТОВАРЫ (ФИЛЬТРЫ + СТОЛБЦЫ + КАРТОЧКА) =====
 @app.route("/products")
 def products_list():
     if not session.get("user"):
-        return redirect("/aut")
+        return redirect(f"{PREFIX}/aut")
 
     page = request.args.get("page", 1, type=int)
     sort = request.args.get("sort", "id")
@@ -83,7 +86,6 @@ def products_list():
     min_price = request.args.get("min_price", type=float)
     max_price = request.args.get("max_price", type=float)
 
-    # выбор столбцов
     default_cols = ["id", "title", "category", "price", "rating", "stock", "brand"]
     cols = request.args.getlist("cols")
     if not cols:
@@ -98,11 +100,9 @@ def products_list():
     conn = db_conn()
     cur = conn.cursor()
 
-    # категории для фильтра
     cur.execute("SELECT id, name FROM categories ORDER BY name")
     categories = cur.fetchall()
 
-    # условия WHERE
     where = []
     params = []
     if category:
@@ -116,7 +116,6 @@ def products_list():
         params.append(max_price)
     where_sql = (" WHERE " + " AND ".join(where)) if where else ""
 
-    # общее количество с учётом фильтров
     cur.execute(f"""
         SELECT COUNT(*)
         FROM products
@@ -125,7 +124,6 @@ def products_list():
     """, params)
     total = cur.fetchone()[0]
 
-    # выборка
     cur.execute(f"""
         SELECT products.id, products.title, categories.name AS category,
                products.price, products.rating, products.stock, products.brand
@@ -157,7 +155,7 @@ def products_list():
 @app.route("/product/<int:product_id>")
 def product_card(product_id):
     if not session.get("user"):
-        return redirect("/aut")
+        return redirect(f"{PREFIX}/aut")
     conn = db_conn()
     cur = conn.cursor()
     cur.execute("""
@@ -169,7 +167,6 @@ def product_card(product_id):
         WHERE products.id = ?
     """, (product_id,))
     product = cur.fetchone()
-    # теги товара (M:N)
     cur.execute("""
         SELECT tags.name FROM product_tags
         JOIN tags ON product_tags.tag_id = tags.id
@@ -181,11 +178,10 @@ def product_card(product_id):
         return "Товар не найден", 404
     return render_template("product_card.html", product=product, tags=tags, active_page='products')
 
-# ===== КОРЗИНЫ =====
 @app.route("/carts")
 def carts_list():
     if not session.get("user"):
-        return redirect("/aut")
+        return redirect(f"{PREFIX}/aut")
     conn = db_conn()
     cur = conn.cursor()
     cur.execute("""
@@ -200,11 +196,10 @@ def carts_list():
     conn.close()
     return render_template("carts.html", items=items, active_page='carts')
 
-# ===== ПОСТЫ =====
 @app.route("/posts")
 def posts_list():
     if not session.get("user"):
-        return redirect("/aut")
+        return redirect(f"{PREFIX}/aut")
     conn = db_conn()
     cur = conn.cursor()
     cur.execute("""
@@ -217,21 +212,17 @@ def posts_list():
     conn.close()
     return render_template("posts.html", posts=posts, active_page='posts')
 
-# ===== СРАВНЕНИЕ API vs БД =====
 @app.route("/compare")
 def compare():
     if not session.get("user"):
-        return redirect("/aut")
+        return redirect(f"{PREFIX}/aut")
 
-    # данные из API
     try:
         r = requests.get("https://dummyjson.com/products?limit=5", timeout=10)
         api_products = r.json().get("products", [])
-    except Exception as e:
+    except Exception:
         api_products = []
-        api_error = str(e)
 
-    # данные из БД
     conn = db_conn()
     cur = conn.cursor()
     cur.execute("""
@@ -247,11 +238,10 @@ def compare():
 
     return render_template("compare.html", api_products=api_products, db_products=db_products, active_page='compare')
 
-# ===== ЭКСПОРТ CSV =====
 @app.route("/export/products")
 def export_products():
     if not session.get("user"):
-        return redirect("/aut")
+        return redirect(f"{PREFIX}/aut")
     conn = db_conn()
     cur = conn.cursor()
     cur.execute("""
@@ -270,11 +260,10 @@ def export_products():
     return Response(csv_data, mimetype="text/csv",
                     headers={"Content-Disposition": "attachment; filename=products.csv"})
 
-# ===== ВЫХОД =====
 @app.route("/exit")
 def exit_app():
     session.clear()
-    return redirect("/")
+    return redirect(f"{PREFIX}/")
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=False)

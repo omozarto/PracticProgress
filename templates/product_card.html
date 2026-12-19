@@ -2,31 +2,95 @@
 
 {% block content %}
 <div class="table-wrapper">
-    <div class="product-card-box">
-        <h2>{{ product['title'] }}</h2>
+    <div class="table-container">
+        <h2>Каталог товаров</h2>
 
-        <div class="product-meta">
-            <p><strong>ID:</strong> {{ product['id'] }}</p>
-            <p><strong>Категория:</strong> {{ product['category'] }}</p>
-            <p><strong>Цена:</strong> {{ product['price'] }}</p>
-            <p><strong>Рейтинг:</strong> {{ product['rating'] }}</p>
-            <p><strong>Остаток:</strong> {{ product['stock'] }}</p>
-            <p><strong>Бренд:</strong> {{ product['brand'] }}</p>
+        <form method="get" action="/service/products" class="filters-form">
+            <div class="filters-row">
+                <label>
+                    Категория:
+                    <select name="category">
+                        <option value="">Все</option>
+                        {% for c in categories %}
+                            <option value="{{ c['name'] }}" {% if category == c['name'] %}selected{% endif %}>{{ c['name'] }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+
+                <label>
+                    Цена от:
+                    <input type="number" step="0.01" name="min_price" value="{{ min_price if min_price is not none else '' }}">
+                </label>
+
+                <label>
+                    Цена до:
+                    <input type="number" step="0.01" name="max_price" value="{{ max_price if max_price is not none else '' }}">
+                </label>
+
+                <label>
+                    Сортировка:
+                    <select name="sort">
+                        <option value="id" {% if sort == 'id' %}selected{% endif %}>по ID</option>
+                        <option value="price" {% if sort == 'price' %}selected{% endif %}>по цене</option>
+                        <option value="rating" {% if sort == 'rating' %}selected{% endif %}>по рейтингу</option>
+                    </select>
+                </label>
+            </div>
+
+            <div class="filters-row columns-row">
+                <span>Столбцы:</span>
+                <label><input type="checkbox" name="cols" value="id" {% if 'id' in cols %}checked{% endif %}> ID</label>
+                <label><input type="checkbox" name="cols" value="title" {% if 'title' in cols %}checked{% endif %}> Название</label>
+                <label><input type="checkbox" name="cols" value="category" {% if 'category' in cols %}checked{% endif %}> Категория</label>
+                <label><input type="checkbox" name="cols" value="price" {% if 'price' in cols %}checked{% endif %}> Цена</label>
+                <label><input type="checkbox" name="cols" value="rating" {% if 'rating' in cols %}checked{% endif %}> Рейтинг</label>
+                <label><input type="checkbox" name="cols" value="stock" {% if 'stock' in cols %}checked{% endif %}> Остаток</label>
+                <label><input type="checkbox" name="cols" value="brand" {% if 'brand' in cols %}checked{% endif %}> Бренд</label>
+            </div>
+
+            <div class="filters-row actions-row">
+                <button type="submit" class="btn-green" style="padding: 8px 20px; font-size: 13px; width: auto;">Применить</button>
+                <a href="/service/products" class="btn-outline" style="padding: 8px 20px; font-size: 13px;">Сбросить</a>
+                <a href="/service/export/products" class="btn-green" style="padding: 8px 20px; font-size: 13px; width: auto;">Скачать CSV</a>
+            </div>
+        </form>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    {% if 'id' in cols %}<th>ID</th>{% endif %}
+                    {% if 'title' in cols %}<th>Название</th>{% endif %}
+                    {% if 'category' in cols %}<th>Категория</th>{% endif %}
+                    {% if 'price' in cols %}<th>Цена</th>{% endif %}
+                    {% if 'rating' in cols %}<th>Рейтинг</th>{% endif %}
+                    {% if 'stock' in cols %}<th>Остаток</th>{% endif %}
+                    {% if 'brand' in cols %}<th>Бренд</th>{% endif %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in products %}
+                <tr>
+                    {% if 'id' in cols %}<td>{{ p['id'] }}</td>{% endif %}
+                    {% if 'title' in cols %}<td><a href="/service/product/{{ p['id'] }}" class="product-link">{{ p['title'] }}</a></td>{% endif %}
+                    {% if 'category' in cols %}<td>{{ p['category'] }}</td>{% endif %}
+                    {% if 'price' in cols %}<td>{{ p['price'] }}</td>{% endif %}
+                    {% if 'rating' in cols %}<td>{{ p['rating'] }}</td>{% endif %}
+                    {% if 'stock' in cols %}<td>{{ p['stock'] }}</td>{% endif %}
+                    {% if 'brand' in cols %}<td>{{ p['brand'] }}</td>{% endif %}
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="pagination">
+            {% if page > 1 %}
+                <a href="/service/products?page={{ page - 1 }}&sort={{ sort }}&category={{ category }}&min_price={{ min_price if min_price is not none else '' }}&max_price={{ max_price if max_price is not none else '' }}{% for c in cols %}&cols={{ c }}{% endfor %}">← Назад</a>
+            {% endif %}
+            <span>Страница {{ page }} из {{ pages }}</span>
+            {% if page < pages %}
+                <a href="/service/products?page={{ page + 1 }}&sort={{ sort }}&category={{ category }}&min_price={{ min_price if min_price is not none else '' }}&max_price={{ max_price if max_price is not none else '' }}{% for c in cols %}&cols={{ c }}{% endfor %}">Вперед →</a>
+            {% endif %}
         </div>
-
-        {% if product['description'] %}
-        <p style="color: #e0e0e0; line-height: 1.6;">{{ product['description'] }}</p>
-        {% endif %}
-
-        {% if tags %}
-        <div class="product-tags">
-            {% for t in tags %}
-                <span>{{ t }}</span>
-            {% endfor %}
-        </div>
-        {% endif %}
-
-        <a href="/products" class="back-link">← Назад к каталогу</a>
     </div>
 </div>
 {% endblock %}
