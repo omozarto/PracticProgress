@@ -78,7 +78,7 @@
 ---
 
 ## Структура проекта
-
+```
 practice/
 ├── app.py                 # Flask-приложение
 ├── config.py              # Конфигурация (SECRET_KEY, админ)
@@ -99,7 +99,7 @@ practice/
 │   └── 11_check_db.png
 ├── report.md              # Отчёт по практике
 └── README.md              # Описание проекта
-
+```
 ---
 
 
