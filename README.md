@@ -98,17 +98,7 @@ practice/
 
 ---
 
-## Запуск
 
-```bash
-python -m venv venv
-source venv/bin/activate        # Windows: venv\Scripts\activate
-pip install -r requirements.txt
-
-python db.py
-python load_data.py
-python app.py
-```
 
 Приложение доступно по адресу: `http://127.0.0.1:5000`
 
