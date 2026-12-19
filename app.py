@@ -10,10 +10,7 @@ import db_users
 app = Flask(__name__)
 app.secret_key = config.SECRET_KEY
 
-# Учитываем префикс /service от NGINX
 app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1, x_prefix=1)
-
-PREFIX = "/service"
 
 def db_conn():
     conn = sqlite3.connect("dummyjson.db")
@@ -37,13 +34,13 @@ def aut():
         if login == config.ADMIN_LOGIN and password == config.ADMIN_PASSWORD:
             session["user"] = login
             session["role"] = "admin"
-            return redirect(f"{PREFIX}/")
+            return redirect("/")
 
         role = db_users.check_user(login, password)
         if role:
             session["user"] = login
             session["role"] = role
-            return redirect(f"{PREFIX}/")
+            return redirect("/")
 
         return render_template("login.html", error="Неверный логин или пароль")
 
@@ -52,7 +49,7 @@ def aut():
 @app.route("/reg", methods=["GET", "POST"])
 def reg():
     if session.get("role") not in ["admin", "owner"]:
-        return f"У вас нет прав. <a href='{PREFIX}/'>На главную</a>"
+        return "У вас нет прав. <a href='/'>На главную</a>"
 
     if request.method == "POST":
         new_login = request.form.get("new_login")
@@ -71,14 +68,14 @@ def reg():
 @app.route("/users")
 def users_list():
     if not session.get("user"):
-        return redirect(f"{PREFIX}/aut")
+        return redirect("/aut")
     all_users = db_users.get_all_users()
     return render_template("users.html", users=all_users, active_page='users')
 
 @app.route("/products")
 def products_list():
     if not session.get("user"):
-        return redirect(f"{PREFIX}/aut")
+        return redirect("/aut")
 
     page = request.args.get("page", 1, type=int)
     sort = request.args.get("sort", "id")
@@ -155,7 +152,7 @@ def products_list():
 @app.route("/product/<int:product_id>")
 def product_card(product_id):
     if not session.get("user"):
-        return redirect(f"{PREFIX}/aut")
+        return redirect("/aut")
     conn = db_conn()
     cur = conn.cursor()
     cur.execute("""
@@ -181,15 +178,15 @@ def product_card(product_id):
 @app.route("/carts")
 def carts_list():
     if not session.get("user"):
-        return redirect(f"{PREFIX}/aut")
+        return redirect("/aut")
     conn = db_conn()
     cur = conn.cursor()
     cur.execute("""
         SELECT c.id, u.firstName, u.lastName, p.title, ci.quantity, p.price, ci.total
         FROM cart_items ci
-        JOIN carts c ON ci.cart_id = c.id
-        JOIN users u ON c.userId = u.id
-        JOIN products p ON ci.product_id = p.id
+        LEFT JOIN carts c ON ci.cart_id = c.id
+        LEFT JOIN users u ON c.userId = u.id
+        LEFT JOIN products p ON ci.product_id = p.id
         LIMIT 30
     """)
     items = cur.fetchall()
@@ -199,7 +196,7 @@ def carts_list():
 @app.route("/posts")
 def posts_list():
     if not session.get("user"):
-        return redirect(f"{PREFIX}/aut")
+        return redirect("/aut")
     conn = db_conn()
     cur = conn.cursor()
     cur.execute("""
@@ -215,7 +212,7 @@ def posts_list():
 @app.route("/compare")
 def compare():
     if not session.get("user"):
-        return redirect(f"{PREFIX}/aut")
+        return redirect("/aut")
 
     try:
         r = requests.get("https://dummyjson.com/products?limit=5", timeout=10)
@@ -241,7 +238,7 @@ def compare():
 @app.route("/export/products")
 def export_products():
     if not session.get("user"):
-        return redirect(f"{PREFIX}/aut")
+        return redirect("/aut")
     conn = db_conn()
     cur = conn.cursor()
     cur.execute("""
@@ -263,7 +260,7 @@ def export_products():
 @app.route("/exit")
 def exit_app():
     session.clear()
-    return redirect(f"{PREFIX}/")
+    return redirect("/")
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=False)
