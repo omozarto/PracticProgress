@@ -3,37 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <title>Прогресс Агро</title>
-    <link rel="stylesheet" href="/service/static/style.css">
+    <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-    <img src="/service/static/bg.jpg" id="fon-video" alt="фон">
+    <img src="/static/bg.jpg" id="fon-video" alt="фон">
     
     <header class="header">
         <div class="header-left">
-            <a href="/service/" class="logo-link">
-                <img src="/service/static/logo.png" class="logo-img" alt="Логотип">
+            <a href="/" class="logo-link">
+                <img src="/static/logo.png" class="logo-img" alt="Логотип">
                 <div class="logo-text">ПРОГРЕСС <span>АГРО</span></div>
             </a>
             <nav class="menu">
-                <a href="/service/" class="{% if active_page == 'home' %}active{% endif %}">Главная</a>
-                <a href="/service/products" class="{% if active_page == 'products' %}active{% endif %}">Товары</a>
-                <a href="/service/carts" class="{% if active_page == 'carts' %}active{% endif %}">Корзины</a>
-                <a href="/service/posts" class="{% if active_page == 'posts' %}active{% endif %}">Посты</a>
-                <a href="/service/users" class="{% if active_page == 'users' %}active{% endif %}">Пользователи</a>
-                <a href="/service/about" class="{% if active_page == 'about' %}active{% endif %}">О компании</a>
-                <a href="/service/compare" class="{% if active_page == 'compare' %}active{% endif %}">Сравнение</a>
+                <a href="/" class="{% if active_page == 'home' %}active{% endif %}">Главная</a>
+                <a href="/products" class="{% if active_page == 'products' %}active{% endif %}">Товары</a>
+                <a href="/carts" class="{% if active_page == 'carts' %}active{% endif %}">Корзины</a>
+                <a href="/posts" class="{% if active_page == 'posts' %}active{% endif %}">Посты</a>
+                <a href="/users" class="{% if active_page == 'users' %}active{% endif %}">Пользователи</a>
+                <a href="/about" class="{% if active_page == 'about' %}active{% endif %}">О компании</a>
+                <a href="/compare" class="{% if active_page == 'compare' %}active{% endif %}">Сравнение</a>
             </nav>
         </div>
         
         <div class="header-right">
             {% if session.get('role') == 'admin' or session.get('role') == 'owner' %}
-                <a href="/service/reg" class="nav-btn">Регистрация</a>
+                <a href="/reg" class="nav-btn">Регистрация</a>
             {% endif %}
 
             {% if session.get('user') %}
-                <a href="/service/exit" class="nav-btn exit-btn">Выйти</a>
+                <a href="/exit" class="nav-btn exit-btn">Выйти</a>
             {% else %}
-                <a href="/service/aut" class="nav-btn">Личный кабинет</a>
+                <a href="/aut" class="nav-btn">Личный кабинет</a>
             {% endif %}
         </div>
     </header>

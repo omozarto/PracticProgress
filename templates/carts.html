@@ -2,31 +2,32 @@
 
 {% block content %}
 <div class="table-wrapper">
-    <div class="product-card-box">
-        <h2>{{ product['title'] }}</h2>
-
-        <div class="product-meta">
-            <p><strong>ID:</strong> {{ product['id'] }}</p>
-            <p><strong>Категория:</strong> {{ product['category'] }}</p>
-            <p><strong>Цена:</strong> {{ product['price'] }}</p>
-            <p><strong>Рейтинг:</strong> {{ product['rating'] }}</p>
-            <p><strong>Остаток:</strong> {{ product['stock'] }}</p>
-            <p><strong>Бренд:</strong> {{ product['brand'] }}</p>
-        </div>
-
-        {% if product['description'] %}
-        <p style="color: #e0e0e0; line-height: 1.6;">{{ product['description'] }}</p>
-        {% endif %}
-
-        {% if tags %}
-        <div class="product-tags">
-            {% for t in tags %}
-                <span>{{ t }}</span>
-            {% endfor %}
-        </div>
-        {% endif %}
-
-        <a href="/service/products" class="back-link">← Назад к каталогу</a>
+    <div class="table-container">
+        <h2>Корзины пользователей</h2>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Корзина</th>
+                    <th>Пользователь</th>
+                    <th>Товар</th>
+                    <th>Количество</th>
+                    <th>Цена</th>
+                    <th>Сумма</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td>{{ item[0] }}</td>
+                    <td>{{ item[1] }} {{ item[2] }}</td>
+                    <td>{{ item[3] }}</td>
+                    <td>{{ item[4] }}</td>
+                    <td>{{ item[5] }}</td>
+                    <td>{{ item[6] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
     </div>
 </div>
 {% endblock %}
