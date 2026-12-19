@@ -79,7 +79,6 @@
 
 ## Структура проекта
 
-```
 practice/
 ├── app.py                 # Flask-приложение
 ├── config.py              # Конфигурация (SECRET_KEY, админ)
@@ -89,12 +88,17 @@ practice/
 ├── check_db.py            # Контрольные запросы
 ├── api_client.py          # Работа с DummyJSON
 ├── export_csv.py          # Выгрузка CSV через pandas
+├── requirements.txt       # Зависимости
 ├── fixtures/              # JSON-данные из API
 ├── templates/             # HTML-шаблоны Jinja2
-├── static/                # CSS, изображения
-├── screenshots/           # Скриншоты (bruno, site)
-└── report.md              # Отчёт по практике
-```
+├── static/                # CSS, изображения, script.js
+├── screenshots/
+│   ├── bruno/             # 9 скриншотов Bruno
+│   ├── site/              # скриншоты страниц сайта
+│   ├── 10_export_csv.png
+│   └── 11_check_db.png
+├── report.md              # Отчёт по практике
+└── README.md              # Описание проекта
 
 ---
 
